@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useState } from "react";
 import "./Contact.css";
 
 const SOCIALS = [
@@ -7,27 +7,35 @@ const SOCIALS = [
   { label: "GitHub", href: "https://github.com/" },
 ];
 
-const TALLY_SCRIPT_SRC = "https://tally.so/widgets/embed.js";
-const TALLY_FORM_URL = "https://tally.so/embed/nGMV1O?alignLeft=1&hideTitle=1&transparentBackground=1";
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpkwnvg";
 
 export default function Contact() {
-  useEffect(() => {
-    if (window.Tally) {
-      window.Tally.loadEmbeds();
-      return;
-    }
+  const [status, setStatus] = useState("idle");
 
-    const existingScript = document.querySelector(`script[src="${TALLY_SCRIPT_SRC}"]`);
-    if (existingScript) {
-      existingScript.addEventListener("load", () => window.Tally?.loadEmbeds());
-      return;
-    }
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setStatus("sending");
 
-    const script = document.createElement("script");
-    script.src = TALLY_SCRIPT_SRC;
-    script.onload = () => window.Tally?.loadEmbeds();
-    document.body.appendChild(script);
-  }, []);
+    const form = event.target;
+    const data = new FormData(form);
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        body: data,
+        headers: { Accept: "application/json" },
+      });
+
+      if (response.ok) {
+        setStatus("success");
+        form.reset();
+      } else {
+        setStatus("error");
+      }
+    } catch {
+      setStatus("error");
+    }
+  }
 
   return (
     <section id="contact" className="contact">
@@ -42,9 +50,25 @@ export default function Contact() {
         ))}
       </div>
 
-      <div className="contact-form-embed">
-        <iframe data-tally-src={TALLY_FORM_URL} loading="lazy" width="100%" height="400" title="Contact form" />
-      </div>
+      <form className="contact-form" onSubmit={handleSubmit}>
+        <label>
+          Name
+          <input type="text" name="name" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" required />
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="4" required />
+        </label>
+        <button type="submit" disabled={status === "sending"}>
+          {status === "sending" ? "Sending…" : "Send"}
+        </button>
+        {status === "success" && <p className="contact-confirmation">Thanks! Your message has been sent.</p>}
+        {status === "error" && <p className="contact-error">Something went wrong — please try again or email me directly.</p>}
+      </form>
     </section>
   );
 }
