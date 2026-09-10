@@ -4,17 +4,11 @@
   right: 1.5rem;
   transform: translateY(-50%);
   z-index: 30;
-  width: 44px;
+  width: 190px;
   background: transparent;
   border: 1px solid transparent;
   border-radius: 22px;
   padding: 18px 12px;
-  overflow: hidden;
-  transition: width 0.25s ease;
-}
-
-.floater:hover {
-  width: 190px;
 }
 
 .floater ul {
@@ -53,23 +47,15 @@
   white-space: nowrap;
   font-size: 0.95rem;
   font-weight: 500;
-  opacity: 0;
-  transform: translateX(-6px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  opacity: 0.32;
+  transition: opacity 0.3s ease;
 }
 
-.floater:hover .floater-label {
+.floater a.active .floater-label {
+  opacity: 0.75;
+}
+
+.floater a:hover .floater-label,
+.floater a:focus-visible .floater-label {
   opacity: 1;
-  transform: translateX(0);
-}
-
-@media (hover: none) {
-  .floater {
-    width: 190px;
-  }
-
-  .floater-label {
-    opacity: 1;
-    transform: translateX(0);
-  }
 }
