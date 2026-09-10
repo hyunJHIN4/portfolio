@@ -1,0 +1,26 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Fredoka", "Comic Sans MS", sans-serif;
+  color: #000;
+  background: #d7e6e6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}

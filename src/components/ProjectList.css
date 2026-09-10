@@ -1,0 +1,71 @@
+.project-list {
+  padding-top: 2rem;
+}
+
+.project-list-title {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 600;
+  margin: 0 0 1.5rem;
+}
+
+.project-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-row {
+  border-bottom: 1px solid #000;
+}
+
+.project-row-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: none;
+  border: none;
+  padding: 1.5rem 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.project-row-header h3 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  font-weight: 500;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-tag {
+  background: #a5d0d9;
+  border-radius: 18px;
+  padding: 0.15rem 0.9rem;
+  font-size: clamp(0.7rem, 1.6vw, 0.9rem);
+  white-space: nowrap;
+}
+
+.project-chevron {
+  flex-shrink: 0;
+  width: 24px;
+  height: auto;
+  transition: transform 0.2s ease;
+}
+
+.project-chevron.open {
+  transform: rotate(180deg);
+}
+
+.project-row-details {
+  padding: 0 0 1.5rem;
+  font-size: 1rem;
+  color: #333;
+}

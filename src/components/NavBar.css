@@ -1,0 +1,49 @@
+.navbar {
+  position: relative;
+  z-index: 2;
+  background: #d9d9d9;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+}
+
+.navbar-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.navbar-name {
+  position: relative;
+  display: inline-block;
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.navbar-squiggle {
+  position: absolute;
+  left: 0;
+  bottom: -0.4rem;
+  width: 100%;
+  height: auto;
+}
+
+.navbar-links {
+  display: flex;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+}
+
+.navbar-links a {
+  color: #000;
+  text-decoration: none;
+}
+
+.navbar-links a:hover {
+  text-decoration: underline;
+}

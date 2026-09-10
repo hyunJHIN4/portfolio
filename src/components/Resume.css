@@ -1,0 +1,23 @@
+.resume {
+  scroll-margin-top: 2rem;
+  padding: 4rem 0;
+  border-top: 1px solid #000;
+}
+
+.resume p {
+  margin: 0.75rem 0 1.25rem;
+}
+
+.resume-download {
+  display: inline-block;
+  background: #a5d0d9;
+  color: #000;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.6rem 1.5rem;
+  border-radius: 18px;
+}
+
+.resume-download:hover {
+  background: #8fc2cd;
+}

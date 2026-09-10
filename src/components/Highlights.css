@@ -1,0 +1,25 @@
+.highlights {
+  text-align: center;
+  padding-bottom: 4rem;
+}
+
+.highlights-title {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 600;
+}
+
+.highlights-subtitle {
+  display: block;
+  font-size: clamp(0.9rem, 2.4vw, 1.4rem);
+  font-weight: 400;
+  margin-top: 0.25rem;
+}
+
+.highlights-placeholder {
+  margin: 2.5rem auto 0;
+  max-width: 900px;
+  height: clamp(220px, 40vw, 400px);
+  background: #d9d9d9;
+  border-radius: 32px;
+}
