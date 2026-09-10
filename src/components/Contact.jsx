@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect } from "react";
 import "./Contact.css";
 
 const SOCIALS = [
@@ -7,19 +7,27 @@ const SOCIALS = [
   { label: "GitHub", href: "https://github.com/" },
 ];
 
+const TALLY_SCRIPT_SRC = "https://tally.so/widgets/embed.js";
+const TALLY_FORM_URL = "https://tally.so/embed/nGMV1O?alignLeft=1&hideTitle=1&transparentBackground=1";
+
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
+  useEffect(() => {
+    if (window.Tally) {
+      window.Tally.loadEmbeds();
+      return;
+    }
 
-  function handleChange(event) {
-    const { name, value } = event.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
-  }
+    const existingScript = document.querySelector(`script[src="${TALLY_SCRIPT_SRC}"]`);
+    if (existingScript) {
+      existingScript.addEventListener("load", () => window.Tally?.loadEmbeds());
+      return;
+    }
 
-  function handleSubmit(event) {
-    event.preventDefault();
-    setSent(true);
-  }
+    const script = document.createElement("script");
+    script.src = TALLY_SCRIPT_SRC;
+    script.onload = () => window.Tally?.loadEmbeds();
+    document.body.appendChild(script);
+  }, []);
 
   return (
     <section id="contact" className="contact">
@@ -34,22 +42,9 @@ export default function Contact() {
         ))}
       </div>
 
-      <form className="contact-form" onSubmit={handleSubmit}>
-        <label>
-          Name
-          <input type="text" name="name" value={form.name} onChange={handleChange} required />
-        </label>
-        <label>
-          Email
-          <input type="email" name="email" value={form.email} onChange={handleChange} required />
-        </label>
-        <label>
-          Message
-          <textarea name="message" rows="4" value={form.message} onChange={handleChange} required />
-        </label>
-        <button type="submit">Send</button>
-        {sent && <p className="contact-confirmation">Thanks {form.name || "there"}! This demo form doesn't send yet — wire it up to an email service or backend when ready.</p>}
-      </form>
+      <div className="contact-form-embed">
+        <iframe data-tally-src={TALLY_FORM_URL} loading="lazy" width="100%" height="400" title="Contact form" />
+      </div>
     </section>
   );
 }
