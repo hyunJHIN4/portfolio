@@ -25,7 +25,7 @@
   align-items: center;
   gap: 12px;
   text-decoration: none;
-  color: #000;
+  color: var(--color-ink);
 }
 
 .floater-bar {
@@ -33,31 +33,31 @@
   width: 20px;
   height: 6px;
   border-radius: 4px;
-  background: #cfe3e6;
+  background: var(--color-nav-track);
   transition: width 0.25s ease, height 0.25s ease, background 0.25s ease;
 }
 
 .floater a.active .floater-bar {
   width: 32px;
   height: 9px;
-  background: #4d97a6;
+  background: var(--color-nav-active);
 }
 
 .floater-label {
   white-space: nowrap;
   font-size: 0.95rem;
   font-weight: 500;
-  opacity: 0.32;
-  transition: opacity 0.3s ease;
+  color: var(--color-nav-label);
+  transition: color 0.3s ease;
 }
 
 .floater a.active .floater-label {
-  opacity: 0.75;
+  color: var(--color-nav-label-active);
 }
 
 .floater a:hover .floater-label,
 .floater a:focus-visible .floater-label {
-  opacity: 1;
+  color: var(--color-ink);
 }
 
 @media (max-width: 820px) {

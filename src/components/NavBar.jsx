@@ -7,11 +7,11 @@ export default function NavBar() {
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <div className="navbar-name">
+        <h1 className="navbar-name">
           Hyunjin Baek
           <img className="navbar-squiggle" src={redSquiggles} alt="" />
-        </div>
-        <nav className="navbar-links">
+        </h1>
+        <nav className="navbar-links" aria-label="Primary">
           {LINKS.map((link) => (
             <a key={link} href={`#${link.toLowerCase()}`}>
               {link}

@@ -7,12 +7,12 @@
 export const portfolioCards = [
   {
     title: "doot.today",
-    image: "images/placeholder-card.png",
+    image: "images/placeholder-card.jpg",
     tags: ["UI/UX", "Figma", "Research", "Mockups", "Wireframes"],
   },
   {
     title: "Interactive Brain Parts Identification VR Application",
-    image: "images/placeholder-card.png",
+    image: "images/placeholder-card.jpg",
     tags: ["UI/UX", "Research", "Presentation", "Unity", "Qualitative"],
   },
 ];

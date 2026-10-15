@@ -64,8 +64,10 @@ export default function Contact() {
         <button type="submit" disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send"}
         </button>
-        {status === "success" && <p className="contact-confirmation">Thanks! Your message has been sent.</p>}
-        {status === "error" && <p className="contact-error">Something went wrong — please try again or email me directly.</p>}
+        <div aria-live="polite">
+          {status === "success" && <p className="contact-confirmation">Thanks! Your message has been sent.</p>}
+          {status === "error" && <p className="contact-error">Something went wrong — please try again or email me directly.</p>}
+        </div>
       </form>
     </section>
   );

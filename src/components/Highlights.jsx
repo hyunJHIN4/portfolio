@@ -7,8 +7,8 @@ export default function Highlights() {
     <section className="highlights">
       <h2 className="highlights-title">↓ Portfolio Highlights ↓</h2>
       <div className="highlights-cards">
-        {portfolioCards.map((card) => (
-          <ProjectCard key={card.title} {...card} />
+        {portfolioCards.map((card, index) => (
+          <ProjectCard key={card.title} {...card} priority={index === 0} />
         ))}
       </div>
     </section>

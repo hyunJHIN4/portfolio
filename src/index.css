@@ -6,6 +6,23 @@
   src: url("./assets/fonts/fredoka-latin.woff2") format("woff2");
 }
 
+:root {
+  --color-ink: #000;
+  --color-ink-soft: #222;
+  --color-bg: #d7e6e6;
+  --color-surface: #fff;
+  --color-surface-alt: #d9d9d9;
+  --color-accent: #a5d0d9;
+  --color-accent-hover: #8fc2cd;
+  --color-disabled: #555;
+  --color-success: #1f5b3a;
+  --color-error: #8a2c2c;
+  --color-nav-track: #cfe3e6;
+  --color-nav-active: #4d97a6;
+  --color-nav-label: #4d5758;
+  --color-nav-label-active: #1a2424;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -22,8 +39,8 @@ html {
 
 body {
   font-family: "Fredoka", "Comic Sans MS", sans-serif;
-  color: #000;
-  background: #d7e6e6;
+  color: var(--color-ink);
+  background: var(--color-bg);
 }
 
 img {

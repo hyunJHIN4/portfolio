@@ -9,9 +9,12 @@ import "./App.css";
 export default function App() {
   return (
     <div className="page">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
       <SideNav />
       <NavBar />
-      <main className="page-content">
+      <main className="page-content" id="main-content">
         <Hero />
         <section id="works">
           <Highlights />
