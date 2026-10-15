@@ -1,7 +1,7 @@
 import redSquiggles from "../assets/red-squiggles.svg";
 import "./NavBar.css";
 
-const LINKS = ["Works", "CV", "Resume", "Contact"];
+const LINKS = ["Works", "Resume", "Contact"];
 
 export default function NavBar() {
   return (

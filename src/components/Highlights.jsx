@@ -1,13 +1,16 @@
+import ProjectCard from "./ProjectCard.jsx";
+import { portfolioCards } from "../data/portfolioCards.js";
 import "./Highlights.css";
 
 export default function Highlights() {
   return (
     <section className="highlights">
-      <h2 className="highlights-title">
-        ↓ Portfolio Highlights ↓
-        <span className="highlights-subtitle">(and more projects below)</span>
-      </h2>
-      <div className="highlights-placeholder" aria-hidden="true" />
+      <h2 className="highlights-title">↓ Portfolio Highlights ↓</h2>
+      <div className="highlights-cards">
+        {portfolioCards.map((card) => (
+          <ProjectCard key={card.title} {...card} />
+        ))}
+      </div>
     </section>
   );
 }

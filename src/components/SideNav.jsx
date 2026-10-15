@@ -3,7 +3,6 @@ import "./SideNav.css";
 
 const SECTIONS = [
   { id: "works", label: "Works" },
-  { id: "cv", label: "CV" },
   { id: "resume", label: "Resume" },
   { id: "contact", label: "Contact" },
 ];

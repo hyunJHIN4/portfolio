@@ -1,0 +1,36 @@
+.project-card {
+  text-align: left;
+  background: #d9d9d9;
+  border-radius: 32px;
+  padding: 1.5rem;
+}
+
+.project-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1114 / 343;
+  object-fit: cover;
+  background: #fff;
+  border-radius: 20px;
+}
+
+.project-card-title {
+  margin: 1.25rem 0 0.6rem;
+  font-size: clamp(1.1rem, 2.6vw, 1.6rem);
+  font-weight: 700;
+  color: #000;
+}
+
+.project-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-card-tag {
+  background: #a5d0d9;
+  border-radius: 18px;
+  padding: 0.15rem 0.9rem;
+  font-size: clamp(0.7rem, 1.6vw, 0.9rem);
+  white-space: nowrap;
+}

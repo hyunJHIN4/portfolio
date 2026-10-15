@@ -2,9 +2,7 @@ import { useState } from "react";
 import "./Contact.css";
 
 const SOCIALS = [
-  { label: "Email", href: "mailto:hello@hyunjinbaek.com" },
-  { label: "LinkedIn", href: "https://linkedin.com/" },
-  { label: "GitHub", href: "https://github.com/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/hyunjin-baek/" },
 ];
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpkwnvg";

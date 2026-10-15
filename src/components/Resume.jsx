@@ -5,7 +5,7 @@ export default function Resume() {
     <section id="resume" className="resume">
       <h2 className="section-title">Resume</h2>
       <p>Want the full breakdown of my experience in one PDF?</p>
-      <a className="resume-download" href="/resume.pdf" download>
+      <a className="resume-download" href={`${import.meta.env.BASE_URL}resume.pdf`} download>
         Download Resume ↓
       </a>
     </section>
