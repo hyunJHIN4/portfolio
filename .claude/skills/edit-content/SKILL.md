@@ -1,0 +1,52 @@
+---
+name: edit-content
+description: Use when the site's owner (Hyunjin, who is not a developer) asks to change anything on the portfolio site that isn't code structure or layout — wording, bio text, project cards, images, resume, contact links, nav labels, colors. Triggers on requests like "update my bio", "add a project", "change my resume", "swap this photo", "update my LinkedIn", "change the colors".
+---
+
+# Editing site content
+
+This is a React + Vite portfolio site. The person asking for a change is
+likely **not a developer** — they want their request handled, not a
+tutorial. Make the edit yourself, then tell them in one or two plain
+sentences what you changed. Don't explain React, Vite, or JSX unless they
+ask.
+
+After any content edit, run `npm run build` to confirm nothing broke, then
+report success in plain terms (not "the build passed" — just confirm the
+change is live/ready).
+
+## Where things live
+
+| They want to change... | Edit this |
+|---|---|
+| Their name, greeting, or bio paragraphs on the hero | `src/components/Hero.jsx` — plain text inside the `<p>` tags |
+| The "Portfolio Highlights" project cards (title, image, tags) | `src/data/portfolioCards.js` — a plain array, already commented for non-developers |
+| A project's photo | Drop the image file into `public/images/`, then point `image:` at its filename in `src/data/portfolioCards.js` (no leading slash, e.g. `"images/my-project.jpg"`) |
+| Adding or removing a project card | Add/remove an object in the `portfolioCards` array in `src/data/portfolioCards.js`, same shape as the existing ones |
+| Their resume PDF | Replace `public/resume.pdf` with the new file, keeping the exact filename `resume.pdf` — no code changes needed |
+| Contact links (LinkedIn, etc.) | `src/components/Contact.jsx` — the `SOCIALS` array near the top |
+| Where contact form submissions go | `src/components/Contact.jsx` — the `FORMSPREE_ENDPOINT` constant |
+| Nav / section labels ("Works", "Resume", "Contact") | `src/components/NavBar.jsx` (`LINKS` array) and `src/components/SideNav.jsx` (`SECTIONS` array) — keep both in sync |
+| Section headings (e.g. "Portfolio Highlights") | `src/components/Highlights.jsx`, `Resume.jsx`, `Contact.jsx` — the text inside each `<h2>` |
+| The browser tab title | `index.html` — the `<title>` tag |
+| Colors / overall palette | `src/index.css` — the `:root { --color-... }` block at the top. Every component references these tokens, so changing a value here updates it everywhere it's used |
+
+## Images
+
+- Real project photos go in `public/images/`. Keep them reasonably sized
+  (aim for well under 500KB — resize/compress large phone photos before
+  adding them) so the site stays fast. If a tool for resizing isn't
+  available in the environment, say so rather than shipping a multi-MB
+  image.
+- Reference them from `src/data/portfolioCards.js` as `images/<filename>`
+  (no leading slash) — the site is deployed under a subpath, so a leading
+  slash will silently break the image.
+
+## Guardrails
+
+- Don't touch layout, component structure, or CSS positioning for a
+  content-only request — only change the text/data/asset being asked
+  about.
+- If a request is ambiguous (e.g. "update my project" with no detail),
+  ask what specifically should change rather than guessing.
+- Always verify with `npm run build` before calling it done.
