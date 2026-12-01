@@ -1,0 +1,155 @@
+.skymap {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-placeholder-border);
+  background: radial-gradient(ellipse at center, #1a1238 0%, #0d0820 75%);
+  font-family: var(--font-body);
+}
+
+.skymap-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* "The sky above me right now in: / Atlanta, Georgia" — always exactly two lines */
+.skymap-place {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  margin: 0;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-lilac);
+  pointer-events: none;
+}
+
+/* Date + time in the top-right corner */
+.skymap-when {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  text-align: right;
+  pointer-events: none;
+}
+
+.skymap-when p {
+  margin: 0;
+}
+
+.skymap-date {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.skymap-time {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
+  line-height: 1.15;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums; /* every digit the same width, so the clock doesn't wiggle */
+}
+
+/* Day/night + Moon/planet status and data credit, bottom-left corner */
+/* Status on the left, data credit on the right */
+.skymap-footer {
+  position: absolute;
+  left: 20px;
+  bottom: 14px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.skymap-note,
+.skymap-credit {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-ink-soft);
+}
+
+.skymap-credit {
+  margin-left: auto !important; /* stays on the right even if it wraps to its own line */
+  font-size: 10.5px;
+  text-align: right;
+  opacity: 0.7;
+}
+
+.skymap-credit a {
+  color: inherit;
+}
+
+.skymap-credit a:hover {
+  color: var(--color-ink);
+}
+
+/* When the map box itself is narrow (e.g. tablet-width windows), there's no
+   room for the title and the date side by side: stack them on the left */
+.skymap {
+  container-type: inline-size;
+}
+
+@container (max-width: 560px) {
+  .skymap-when {
+    top: 60px;
+    left: 20px;
+    right: auto;
+    text-align: left;
+  }
+}
+
+@media (max-width: 1100px) {
+  .skymap-date {
+    font-size: 13px;
+  }
+
+  .skymap-time {
+    font-size: 1.15rem;
+  }
+}
+
+/* Phones and small tablets: caption above the circle, note below it,
+   so the text never sits on top of the stars */
+@media (max-width: 820px) {
+  .skymap.hero-image {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: auto;
+    padding: 16px 16px 14px;
+  }
+
+  .skymap-place,
+  .skymap-when,
+  .skymap-footer {
+    position: static;
+  }
+
+  .skymap-place {
+    order: -2;
+  }
+
+  .skymap-when {
+    order: -1;
+    margin-top: 6px;
+    text-align: left;
+  }
+
+  .skymap-canvas {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    max-height: 420px;
+    margin: 4px 0;
+  }
+}
