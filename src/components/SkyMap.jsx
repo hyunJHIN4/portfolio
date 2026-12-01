@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { CONSTELLATIONS, EXTRA_STARS } from "../data/constellations.js";
+import { CONSTELLATIONS } from "../data/constellations.js";
+import { API, getJSON, loadStars } from "../data/spaceCatalog.js";
 import "./SkyMap.css";
 
 // A live map of the sky above Atlanta.
@@ -17,54 +18,12 @@ import "./SkyMap.css";
 // the top and east is on the LEFT (the sky is a mirror image of a ground map).
 const PLACE = { name: "Atlanta, GA", fullName: "Atlanta, Georgia", lat: 33.749, lon: -84.388, timeZone: "America/New_York" };
 
-const API = "https://spacecatalog.org/api/v1";
-const STAR_CACHE_KEY = "skymap-stars-v1";
-const STAR_CACHE_DAYS = 7;
-
 const RAD = Math.PI / 180;
 const sin = (d) => Math.sin(d * RAD);
 const cos = (d) => Math.cos(d * RAD);
 const norm = (d) => ((d % 360) + 360) % 360;
 
 // ---------- Getting the data ----------
-
-async function getJSON(url) {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`SpaceCatalog request failed (${res.status})`);
-  return res.json();
-}
-
-// Keep only what the map needs from a star record
-const slimStar = (o) => ({
-  slug: o.slug,
-  name: o.name,
-  mag: o.mag,
-  ra: o.epoch_ra_deg ?? o.ra_deg,
-  dec: o.epoch_dec_deg ?? o.dec_deg,
-});
-
-async function loadStars() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STAR_CACHE_KEY));
-    if (saved && Date.now() - saved.savedAt < STAR_CACHE_DAYS * 86400000) return saved.stars;
-  } catch {
-    // no saved copy (or storage is blocked) — download instead
-  }
-
-  const list = `${API}/objects?category=star&sort=mag&order=asc&limit=200&epoch=now&frame=date`;
-  const pages = await Promise.all([0, 200, 400].map((offset) => getJSON(`${list}&offset=${offset}`)));
-  const extras = await Promise.all(EXTRA_STARS.map((slug) => getJSON(`${API}/objects/${slug}?epoch=now&frame=date`)));
-  const stars = [...pages.flatMap((page) => page.objects), ...extras]
-    .filter((o) => o.ra_deg != null && o.mag != null)
-    .map(slimStar);
-
-  try {
-    localStorage.setItem(STAR_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), stars }));
-  } catch {
-    // storage full or blocked — fine, we'll just download again next visit
-  }
-  return stars;
-}
 
 // Sun, Moon and planets currently above the horizon
 async function loadSolarSystem() {

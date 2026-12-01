@@ -1,5 +1,6 @@
 import NavBar from "./components/NavBar.jsx";
 import SideNav from "./components/SideNav.jsx";
+import Starfield from "./components/Starfield.jsx";
 import Hero from "./components/Hero.jsx";
 import Highlights from "./components/Highlights.jsx";
 import Resume from "./components/Resume.jsx";
@@ -13,6 +14,7 @@ export default function App() {
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
+      <Starfield />
       <NavBar />
       <SideNav />
       <main className="page-content" id="main-content">
