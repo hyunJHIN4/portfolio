@@ -1,9 +1,7 @@
 import { useState } from "react";
+import SectionHeading from "./SectionHeading.jsx";
+import sectionLine from "../assets/section-line-contact.svg";
 import "./Contact.css";
-
-const SOCIALS = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/hyunjin-baek/" },
-];
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpkwnvg";
 
@@ -37,29 +35,29 @@ export default function Contact() {
 
   return (
     <section id="contact" className="contact">
-      <h2 className="section-title">Contact</h2>
-      <p>Have a project in mind or just want to say hi? Reach out below.</p>
-
-      <div className="contact-socials">
-        {SOCIALS.map((social) => (
-          <a key={social.label} className="contact-pill" href={social.href} target="_blank" rel="noreferrer">
-            {social.label}
-          </a>
-        ))}
-      </div>
+      <SectionHeading line={sectionLine}>Contact</SectionHeading>
+      <div className="contact-card">
+        <div className="contact-intro">
+          <p className="contact-title">Get in touch! :)</p>
+          <p>Interested? Questions? Comments?</p>
+          <p>
+            I’d love to have the chance to connect with you :D Please feel free to contact me via email or a
+            message via LinkedIn.
+          </p>
+        </div>
 
       <form className="contact-form" onSubmit={handleSubmit}>
-        <label>
-          Name
-          <input type="text" name="name" required />
-        </label>
         <label>
           Email
           <input type="email" name="email" required />
         </label>
+        <label className="contact-field-short">
+          Name
+          <input type="text" name="name" required />
+        </label>
         <label>
           Message
-          <textarea name="message" rows="4" required />
+          <textarea name="message" rows="7" required />
         </label>
         <button type="submit" disabled={status === "sending"}>
           {status === "sending" ? "Sending…" : "Send"}
@@ -69,6 +67,7 @@ export default function Contact() {
           {status === "error" && <p className="contact-error">Something went wrong — please try again or email me directly.</p>}
         </div>
       </form>
+      </div>
     </section>
   );
 }

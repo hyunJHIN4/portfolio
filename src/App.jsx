@@ -4,24 +4,29 @@ import Hero from "./components/Hero.jsx";
 import Highlights from "./components/Highlights.jsx";
 import Resume from "./components/Resume.jsx";
 import Contact from "./components/Contact.jsx";
+import powerLines from "./assets/power-lines.svg";
 import "./App.css";
 
 export default function App() {
   return (
-    <div className="page">
+    <div className="page" id="top">
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <SideNav />
       <NavBar />
+      <SideNav />
       <main className="page-content" id="main-content">
-        <Hero />
-        <section id="works">
+        <div className="page-wide">
+          <Hero />
+        </div>
+        <div className="page-sections">
           <Highlights />
-        </section>
-        <Resume />
-        <Contact />
+          <Resume />
+          <Contact />
+        </div>
       </main>
+      <div className="page-bottom-line diamond-line" aria-hidden="true" />
+      <img className="page-power-lines" src={powerLines} alt="" />
     </div>
   );
 }

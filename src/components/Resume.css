@@ -1,25 +1,77 @@
 .resume {
-  scroll-margin-top: 2rem;
-  padding: 4rem 0;
-  border-top: 1px solid var(--color-ink);
+  scroll-margin-top: 120px; /* keeps section titles from hiding under the sticky header */
 }
 
-.resume p {
-  margin: 0.75rem 0 1.25rem;
+.resume-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 180px;
+  margin-top: 1rem;
+  padding: 24px 40px;
+  border: 1px solid var(--color-card-border);
+  border-radius: 20px;
+  background-image: var(--gradient-card);
+  font-family: var(--font-body);
 }
 
 .resume-download {
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  background: var(--color-accent);
-  color: var(--color-ink);
+  justify-content: center;
+  width: 216px;
+  height: 62px;
+  border-radius: 10px;
+  background: var(--color-placeholder);
+  border: 1px dashed var(--color-placeholder-border);
+  color: var(--color-lilac);
+  font-size: 24px;
+  font-weight: 400;
   text-decoration: none;
-  font-weight: 500;
-  padding: 0.6rem 1.5rem;
-  border-radius: 18px;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .resume-download:hover {
-  background: var(--color-accent-hover);
+  background: rgba(75, 55, 110, 0.95);
+  color: var(--color-ink);
+}
+
+.resume-download:focus-visible {
+  outline: 2px solid var(--color-lilac);
+  outline-offset: 3px;
+}
+
+/* Hand-drawn arrow pointing back at the button */
+.resume-arrow {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 58.5px;
+  margin-top: 18px;
+}
+
+.resume-note {
+  flex: 0 0 auto;
+  margin: 0;
+  font-size: 16px;
+  line-height: 23px;
+  color: var(--color-ink-soft);
+}
+
+@media (max-width: 700px) {
+  .resume-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .resume-arrow {
+    display: none;
+  }
+
+  .resume-note {
+    order: -1;
+  }
 }

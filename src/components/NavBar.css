@@ -1,19 +1,64 @@
+/* Stays pinned to the top of the screen while scrolling */
 .navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding-top: 30px;
+  transition: padding 0.25s ease, background-color 0.25s ease;
+}
+
+.navbar.is-scrolled {
+  padding-top: 12px;
+  background-color: rgba(26, 3, 41, 0.86);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.navbar-name a {
   position: relative;
-  z-index: 2;
-  background: var(--color-surface-alt);
-  border-bottom-left-radius: 24px;
-  border-bottom-right-radius: 24px;
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.navbar.is-scrolled .navbar-name {
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+}
+
+.navbar.is-scrolled .navbar-links {
+  font-size: clamp(1rem, 1.7vw, 1.5rem);
+}
+
+.navbar.is-scrolled .navbar-line {
+  margin-top: 12px;
+  margin-bottom: -8.66px;
+}
+
+.navbar-name,
+.navbar-links,
+.navbar-line {
+  transition: font-size 0.25s ease, margin 0.25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navbar-name,
+  .navbar-links,
+  .navbar-line {
+    transition: none;
+  }
 }
 
 .navbar-inner {
-  max-width: 1000px;
+  max-width: 1368px;
   margin: 0 auto;
-  padding: 1.25rem 1.5rem;
+  padding: 0 clamp(16px, 3.4vw, 49px) 0 clamp(16px, 2.5vw, 36px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1rem 2rem;
   flex-wrap: wrap;
 }
 
@@ -21,23 +66,29 @@
   position: relative;
   display: inline-block;
   margin: 0;
-  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.2vw, 3.75rem);
+  font-weight: 400;
+  line-height: 0.875;
   white-space: nowrap;
+  color: var(--color-ink);
 }
 
 .navbar-squiggle {
   position: absolute;
-  left: 0;
-  bottom: -0.4rem;
-  width: 100%;
-  height: auto;
+  left: 0.6%;
+  bottom: -0.12em;
+  width: 96%;
+  height: 0.17em;
 }
 
 .navbar-links {
   display: flex;
-  gap: clamp(1rem, 3vw, 2.5rem);
-  font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+  align-items: baseline;
+  gap: clamp(1.25rem, 4.2vw, 60px);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.1vw, 1.9rem);
+  font-weight: 400;
 }
 
 .navbar-links a {
@@ -47,4 +98,15 @@
 
 .navbar-links a:hover {
   text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.navbar-line {
+  display: block;
+  width: 100%; /* always spans the full window */
+  height: 17.32px;
+  /* Negative bottom margin = half the line's height, so the line runs
+     exactly along the bottom edge of the header's background */
+  margin: 24px auto -8.66px;
 }

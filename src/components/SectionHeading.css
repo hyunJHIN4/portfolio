@@ -1,0 +1,25 @@
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+}
+
+.section-heading-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.45vw, 4rem);
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #fff;
+}
+
+/* Line with a diamond at its right end. "cover" + right alignment keeps the
+   diamond its true shape: on narrow screens the line is trimmed from the left. */
+.section-heading-line {
+  flex: 1;
+  min-width: 24px;
+  height: 17.32px;
+  object-fit: cover;
+  object-position: right center;
+}
