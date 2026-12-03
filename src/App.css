@@ -61,7 +61,9 @@
   width: max(100%, 960px);
   max-width: none;
   height: auto;
-  transform: translateY(22.5%);
+  /* slid up so the top wire meets the line; the bit above the line is hidden */
+  transform: translateY(19.2%);
+  clip-path: inset(3.3% 0 0 0);
   pointer-events: none;
 }
 
@@ -106,6 +108,7 @@
   width: calc(100% - 2px); /* always spans the full window */
   height: 17.32px;
   transform: translate(-50%, 50%);
+  z-index: 1; /* drawn on top of the pole drawing so the wires never cover it */
   pointer-events: none;
 }
 
@@ -113,5 +116,40 @@
   .page-sections {
     margin-top: 72px;
     gap: 72px;
+  }
+}
+
+/* Small "↓ Projects ↓" link between the intro card and the projects */
+.scroll-cue {
+  display: block;
+  width: fit-content;
+  margin: 44px auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  color: var(--color-ink-soft);
+  text-decoration: none;
+}
+
+.scroll-cue:hover {
+  color: var(--color-ink);
+}
+
+.scroll-cue:focus-visible {
+  outline: 3px solid var(--color-lilac);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.scroll-cue + .page-sections {
+  margin-top: 56px;
+}
+
+@media (max-width: 820px) {
+  .scroll-cue {
+    margin-top: 28px;
+  }
+
+  .scroll-cue + .page-sections {
+    margin-top: 36px;
   }
 }

@@ -81,12 +81,16 @@ function toHorizon(ra, dec, lst) {
   return { alt, az };
 }
 
+// "ink" is the color of the star dots, lines and names: dark navy on the
+// bright daytime sky so they stay readable, pale lilac/white at night.
+const NIGHT_INK = { ink: "226, 202, 255", starColor: "#fffdf6" };
+
 function skyLook(sunAlt) {
-  if (sunAlt > 0) return { top: "#5b8fd6", edge: "#a9c8ef", starAlpha: 0.14, label: "Daytime — the stars are up there, hidden by sunlight" };
-  if (sunAlt > -6) return { top: "#24386e", edge: "#d08a6a", starAlpha: 0.45, label: "Twilight" };
-  if (sunAlt > -12) return { top: "#121a45", edge: "#3a3f78", starAlpha: 0.75, label: "Evening twilight" };
-  if (sunAlt > -18) return { top: "#0b1030", edge: "#232659", starAlpha: 0.9, label: "Night" };
-  return { top: "#060920", edge: "#1b1d48", starAlpha: 1, label: "Night" };
+  if (sunAlt > 0) return { top: "#5b8fd6", edge: "#a9c8ef", starAlpha: 0.8, ink: "22, 30, 72", starColor: "#18204d", day: true, label: "Daytime — the stars are up there, hidden by sunlight" };
+  if (sunAlt > -6) return { top: "#24386e", edge: "#d08a6a", starAlpha: 0.45, ...NIGHT_INK, label: "Twilight" };
+  if (sunAlt > -12) return { top: "#121a45", edge: "#3a3f78", starAlpha: 0.75, ...NIGHT_INK, label: "Evening twilight" };
+  if (sunAlt > -18) return { top: "#0b1030", edge: "#232659", starAlpha: 0.9, ...NIGHT_INK, label: "Night" };
+  return { top: "#060920", edge: "#1b1d48", starAlpha: 1, ...NIGHT_INK, label: "Night" };
 }
 
 const PLANET_COLORS = {
@@ -99,11 +103,20 @@ const PLANET_COLORS = {
   neptune: "#9ab8ff",
 };
 
+// Distance from the circle's center to the nearest point of a box
+function distanceToBox(cx, cy, box) {
+  const x = Math.min(Math.max(cx, box.left), box.right);
+  const y = Math.min(Math.max(cy, box.top), box.bottom);
+  return Math.hypot(cx - x, cy - y);
+}
+
+// Draws the map. Returns true when the status text along the bottom would run
+// across the sky if it were on one line, so it should be split into lines.
 function drawSky(canvas, { stars, bodies, moonPhase, lst, look }) {
   const dpr = window.devicePixelRatio || 1;
   const w = canvas.clientWidth;
   const h = canvas.clientHeight;
-  if (!w || !h) return;
+  if (!w || !h) return false;
   canvas.width = Math.round(w * dpr);
   canvas.height = Math.round(h * dpr);
   const ctx = canvas.getContext("2d");
@@ -120,7 +133,40 @@ function drawSky(canvas, { stars, bodies, moonPhase, lst, look }) {
   const bottom = stacked ? h - footer.offsetTop + 4 : 0;
   const cx = w / 2;
   const cy = top + (h - top - bottom) / 2;
-  const R = Math.min(w, h - top - bottom) / 2 - 26;
+  let R = Math.min(w, h - top - bottom) / 2 - 26;
+
+  // Status text in the bottom-left corner. Work out where it would sit as a
+  // single line; if that crosses the sky, it gets split into short lines.
+  const note = box.querySelector(".skymap-note");
+  let splitNote = false;
+  if (note && !stacked && getComputedStyle(footer).position === "absolute") {
+    const canvasRect = canvas.getBoundingClientRect();
+    const noteRect = note.getBoundingClientRect();
+    const cs = getComputedStyle(note);
+    const measure = canvas.getContext("2d");
+    measure.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const oneLineWidth = measure.measureText(note.dataset.full ?? note.textContent).width;
+    const lineHeight = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4;
+    const left = noteRect.left - canvasRect.left;
+    const noteBottom = noteRect.bottom - canvasRect.top;
+    const oneLine = {
+      left,
+      right: Math.min(left + oneLineWidth, footer.offsetLeft + footer.offsetWidth),
+      top: noteBottom - lineHeight,
+      bottom: noteBottom,
+    };
+    splitNote = distanceToBox(cx, cy, oneLine) < R + 4;
+    // Once split, shrink the circle a little if the lines still touch it
+    if (note.classList.contains("is-split")) {
+      const lines = {
+        left,
+        right: noteRect.right - canvasRect.left,
+        top: noteRect.top - canvasRect.top,
+        bottom: noteBottom,
+      };
+      R = Math.min(R, distanceToBox(cx, cy, lines) - 6);
+    }
+  }
 
   // Altitude/azimuth → point inside the circle (north up, east left)
   const project = ({ alt, az }) => {
@@ -144,7 +190,7 @@ function drawSky(canvas, { stars, bodies, moonPhase, lst, look }) {
   ctx.clip();
 
   // Faint rings at 30° and 60° above the horizon
-  ctx.strokeStyle = "rgba(226, 202, 255, 0.08)";
+  ctx.strokeStyle = `rgba(${look.ink}, ${look.day ? 0.14 : 0.08})`;
   ctx.lineWidth = 1;
   for (const alt of [30, 60]) {
     ctx.beginPath();
@@ -157,7 +203,7 @@ function drawSky(canvas, { stars, bodies, moonPhase, lst, look }) {
     for (const star of stars) placed.set(star.slug, { ...star, ...toHorizon(star.ra, star.dec, lst) });
 
     // Constellation lines
-    ctx.strokeStyle = `rgba(226, 202, 255, ${0.32 * look.starAlpha})`;
+    ctx.strokeStyle = `rgba(${look.ink}, ${(look.day ? 0.45 : 0.32) * look.starAlpha})`;
     ctx.lineWidth = 1;
     for (const chain of CONSTELLATIONS) {
       for (let i = 0; i < chain.length - 1; i++) {
@@ -180,7 +226,7 @@ function drawSky(canvas, { stars, bodies, moonPhase, lst, look }) {
       const [x, y] = project(star);
       const size = Math.max(0.6, (4.6 - star.mag) * 0.62);
       ctx.globalAlpha = look.starAlpha;
-      if (star.mag < 1.5) {
+      if (star.mag < 1.5 && !look.day) {
         const glow = ctx.createRadialGradient(x, y, 0, x, y, size * 3.2);
         glow.addColorStop(0, "rgba(255, 255, 255, 0.35)");
         glow.addColorStop(1, "rgba(255, 255, 255, 0)");
@@ -189,7 +235,7 @@ function drawSky(canvas, { stars, bodies, moonPhase, lst, look }) {
         ctx.arc(x, y, size * 3.2, 0, Math.PI * 2);
         ctx.fill();
       }
-      ctx.fillStyle = "#fffdf6";
+      ctx.fillStyle = look.starColor;
       ctx.beginPath();
       ctx.arc(x, y, size, 0, Math.PI * 2);
       ctx.fill();
@@ -200,7 +246,7 @@ function drawSky(canvas, { stars, bodies, moonPhase, lst, look }) {
     // Names of the brightest stars. Some bright "stars" are really pairs
     // listed separately (like Capella), so only the brighter one is named.
     ctx.font = '500 11px "Inter", system-ui, sans-serif';
-    ctx.fillStyle = `rgba(226, 202, 255, ${Math.max(0.35, look.starAlpha * 0.85)})`;
+    ctx.fillStyle = `rgba(${look.ink}, ${Math.max(0.35, look.starAlpha * (look.day ? 1 : 0.85))})`;
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
     const named = [];
@@ -259,6 +305,13 @@ function drawSky(canvas, { stars, bodies, moonPhase, lst, look }) {
       ctx.beginPath();
       ctx.arc(x, y, 3.4, 0, Math.PI * 2);
       ctx.fill();
+      if (look.day) {
+        // dark outline + dark name so the pale planet colors show on blue sky
+        ctx.strokeStyle = `rgb(${look.ink})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = `rgb(${look.ink})`;
+      }
       ctx.font = '600 11px "Inter", system-ui, sans-serif';
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
@@ -283,6 +336,7 @@ function drawSky(canvas, { stars, bodies, moonPhase, lst, look }) {
   for (const [letter, az] of [["N", 0], ["E", 90], ["S", 180], ["W", 270]]) {
     ctx.fillText(letter, cx - (R + 14) * sin(az), cy - (R + 14) * cos(az));
   }
+  return splitNote;
 }
 
 // ---------- The component ----------
@@ -307,6 +361,7 @@ const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export default function SkyMap({ className = "" }) {
   const canvasRef = useRef(null);
   const [now, setNow] = useState(() => new Date());
+  const [splitNote, setSplitNote] = useState(false);
 
   const stars = useRefreshing(loadStars, 0);
   const solar = useRefreshing(loadSolarSystem, 5 * 60 * 1000);
@@ -333,8 +388,9 @@ export default function SkyMap({ className = "" }) {
   useEffect(() => {
     const canvas = canvasRef.current;
     const scene = { stars: stars.data, bodies, moonPhase: moon.data, lst, look };
-    drawSky(canvas, scene);
-    const observer = new ResizeObserver(() => drawSky(canvas, scene));
+    const draw = () => setSplitNote(drawSky(canvas, scene));
+    draw();
+    const observer = new ResizeObserver(draw);
     observer.observe(canvas);
     return () => observer.disconnect();
   }); // runs after every render (once a second)
@@ -342,16 +398,18 @@ export default function SkyMap({ className = "" }) {
   const failed = (!stars.data && stars.error) || (!solar.data && solar.error);
   const loading = !failed && (!stars.data || !solar.data);
 
-  let status;
-  if (failed) status = "Couldn’t reach the star catalog right now — try refreshing in a minute";
-  else if (loading) status = "Loading tonight’s sky…";
+  // The status is made of short pieces: one line, or one piece per line
+  let statusParts;
+  if (failed) statusParts = ["Couldn’t reach the star catalog right now — try refreshing in a minute"];
+  else if (loading) statusParts = ["Loading tonight’s sky…"];
   else {
     const moonNote = moonUp
       ? `${moon.data ? capitalize(moon.data.name) : "The Moon"} is up`
       : "Moon is below the horizon";
-    const planetNote = planetsUp.length ? ` · ${planetsUp.join(", ")} visible` : "";
-    status = `${look.label} · ${moonNote}${planetNote}`;
+    statusParts = [look.label, moonNote];
+    if (planetsUp.length) statusParts.push(`${planetsUp.join(", ")} visible`);
   }
+  const status = statusParts.join(" · ");
 
   return (
     <div className={`skymap ${className}`}>
@@ -371,7 +429,15 @@ export default function SkyMap({ className = "" }) {
         <p className="skymap-time">{clockFormat.format(now)}</p>
       </div>
       <div className="skymap-footer">
-        <p className="skymap-note">{status}</p>
+        <p className={`skymap-note${splitNote ? " is-split" : ""}`} data-full={status}>
+          {splitNote
+            ? statusParts.map((part) => (
+                <span key={part} className="skymap-note-line">
+                  {part}
+                </span>
+              ))
+            : status}
+        </p>
         <p className="skymap-credit">
           Sky data:{" "}
           <a href="https://spacecatalog.org" target="_blank" rel="noreferrer">

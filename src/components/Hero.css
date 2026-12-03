@@ -72,3 +72,11 @@
 .hero-nowrap {
   white-space: nowrap;
 }
+
+/* Google's 👀 picture, sized and lined up like a typed emoji */
+.hero-emoji {
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  vertical-align: -0.17em;
+}

@@ -4,6 +4,7 @@ import sectionLine from "../assets/section-line-contact.svg";
 import "./Contact.css";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mqpkwnvg";
+const LINKEDIN_URL = "https://www.linkedin.com/in/hyunjin-baek/";
 
 export default function Contact() {
   const [status, setStatus] = useState("idle");
@@ -44,6 +45,9 @@ export default function Contact() {
             I’d love to have the chance to connect with you :D Please feel free to contact me via email or a
             message via LinkedIn.
           </p>
+          <a className="contact-linkedin" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+            LinkedIn ↗
+          </a>
         </div>
 
       <form className="contact-form" onSubmit={handleSubmit}>

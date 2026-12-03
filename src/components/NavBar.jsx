@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import redSquiggles from "../assets/red-squiggles.svg";
+import squiggleHyunjin from "../assets/red-squiggle-hyunjin.svg";
+import squiggleBaek from "../assets/red-squiggle-baek.svg";
 import "./NavBar.css";
 
 // Header links. "href" starting with # jumps to a section on this page;
@@ -7,7 +8,6 @@ import "./NavBar.css";
 const LINKS = [
   { label: "Works", href: "#works" },
   { label: "Resume", href: "#resume" },
-  { label: "LinkedIn ↗", href: "https://www.linkedin.com/in/hyunjin-baek/" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -50,8 +50,15 @@ export default function NavBar() {
       <div className="navbar-inner">
         <h1 className="navbar-name">
           <a href="#top">
-            Hyunjin Baek
-            <img className="navbar-squiggle" src={redSquiggles} alt="" />
+            {/* each word has its own red squiggle, so both line up with their word */}
+            <span className="navbar-word">
+              Hyunjin
+              <img className="navbar-squiggle" src={squiggleHyunjin} alt="" />
+            </span>{" "}
+            <span className="navbar-word">
+              Baek
+              <img className="navbar-squiggle" src={squiggleBaek} alt="" />
+            </span>
           </a>
         </h1>
         <nav className="navbar-links" aria-label="Primary">

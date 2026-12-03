@@ -75,6 +75,8 @@
   margin: 0;
   font-size: 12px;
   color: var(--color-ink-soft);
+  /* soft dark halo so the text stays readable where it crosses the bright daytime sky */
+  text-shadow: 0 0 3px #0b0820, 0 0 6px #0b0820, 0 1px 2px #0b0820;
 }
 
 .skymap-credit {
@@ -152,4 +154,13 @@
     max-height: 420px;
     margin: 4px 0;
   }
+}
+
+/* Status split into short lines so it stays in the corner, off the sky */
+.skymap-note.is-split {
+  max-width: 210px;
+}
+
+.skymap-note-line {
+  display: block;
 }

@@ -40,6 +40,30 @@
   line-height: 1.1;
 }
 
+/* LinkedIn button under the intro text, styled like the Send button */
+.contact-linkedin {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0.15rem 1.1rem;
+  border: 1px solid #b894f1;
+  border-radius: 12px;
+  background: #c8acff;
+  color: #100b1c;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.9vw, 1.6rem);
+  text-decoration: none;
+}
+
+.contact-linkedin:hover {
+  background: #d9c4ff;
+}
+
+.contact-linkedin:focus-visible {
+  outline: 3px solid var(--color-lilac);
+  outline-offset: 2px;
+}
+
 .contact-form {
   flex: 1 1 643px;
   min-width: 0;

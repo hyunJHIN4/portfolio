@@ -74,11 +74,15 @@
   color: var(--color-ink);
 }
 
+.navbar-word {
+  position: relative;
+}
+
 .navbar-squiggle {
   position: absolute;
-  left: 0.6%;
+  left: 1%;
   bottom: -0.12em;
-  width: 96%;
+  width: 94%;
   height: 0.17em;
 }
 

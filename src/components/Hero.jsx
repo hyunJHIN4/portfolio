@@ -1,4 +1,7 @@
 import SkyMap from "./SkyMap.jsx";
+// 👀 from Google's Noto Color Emoji (Unicode 17.0 release, Apache 2.0 license),
+// so it looks the same on every phone and computer
+import eyesEmoji from "../assets/noto-eyes.svg";
 import "./Hero.css";
 
 // The big intro card at the top of the page.
@@ -13,7 +16,7 @@ export default function Hero() {
       <div className="hero-text">
         <p>
           <span className="hero-nowrap">
-            Hello there <span aria-hidden="true">👀</span>,
+            Hello there <img className="hero-emoji" src={eyesEmoji} alt="" />,
           </span>
           <br />
           I’m Hyunjin.

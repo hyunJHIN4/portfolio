@@ -21,6 +21,9 @@ export default function App() {
         <div className="page-wide">
           <Hero />
         </div>
+        <a className="scroll-cue" href="#works">
+          <span aria-hidden="true">↓</span> Projects <span aria-hidden="true">↓</span>
+        </a>
         <div className="page-sections">
           <Highlights />
           <Resume />

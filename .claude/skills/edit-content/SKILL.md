@@ -26,9 +26,9 @@ change is live/ready).
 | A project's photo | Drop the image file into `public/images/`, then point `image:` at its filename in `src/data/portfolioCards.js` (no leading slash, e.g. `"images/my-project.jpg"`) |
 | Adding or removing a project card | Add/remove an object in the `portfolioCards` array in `src/data/portfolioCards.js`, same shape as the existing ones |
 | Their resume PDF | Replace `public/resume.pdf` with the new file, keeping the exact filename `resume.pdf` — no code changes needed |
-| Contact links (LinkedIn, etc.) | `src/components/NavBar.jsx` — the `LINKS` array in the header (the Contact section has only the form, no link buttons) |
+| Contact links (LinkedIn, etc.) | `src/components/Contact.jsx` — the `LINKEDIN_URL` constant near the top (shown as a button under the intro text in the Contact section) |
 | Where contact form submissions go | `src/components/Contact.jsx` — the `FORMSPREE_ENDPOINT` constant |
-| Nav labels and links ("Works", "Resume", "LinkedIn ↗", "Contact") | `src/components/NavBar.jsx` — the `LINKS` array (`label` is the text, `href` is where it goes) |
+| Nav labels and links ("Works", "Resume", "Contact") | `src/components/NavBar.jsx` — the `LINKS` array (`label` is the text, `href` is where it goes) |
 | Section headings (e.g. "UX Research Projects") | `src/components/Highlights.jsx`, `Resume.jsx`, `Contact.jsx` — the text inside each `<SectionHeading>` |
 | The browser tab title | `index.html` — the `<title>` tag |
 | Colors / overall palette | `src/index.css` — the `:root { --color-... }` block at the top. Every component references these tokens, so changing a value here updates it everywhere it's used |
