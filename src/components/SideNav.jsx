@@ -3,41 +3,51 @@ import "./SideNav.css";
 
 // The little menu on the right edge of the screen. The bar for the section
 // you're currently looking at grows and lights up. The "id" must match the
-// id of a <section> on the page.
-const SECTIONS = [
+// id of a <section> on the page. Other pages can pass their own list.
+const HOME_SECTIONS = [
   { id: "works", label: "Works" },
   { id: "resume", label: "Resume" },
   { id: "contact", label: "Contact" },
 ];
 
-export default function SideNav() {
+export default function SideNav({ sections = HOME_SECTIONS }) {
   const [activeId, setActiveId] = useState(null);
-  const ratios = useRef({});
+  const frame = useRef(0);
 
   useEffect(() => {
-    const elements = SECTIONS.map((s) => document.getElementById(s.id)).filter(Boolean);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          ratios.current[entry.target.id] = entry.isIntersecting ? entry.intersectionRatio : 0;
-        });
-        // Highlight whichever section takes up the most of the screen
-        const [bestId, bestRatio] =
-          Object.entries(ratios.current).sort((a, b) => b[1] - a[1])[0] ?? [];
-        setActiveId(bestRatio > 0 ? bestId : null);
-      },
-      { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] }
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+    // Highlight the section under the reading line (a third of the way down
+    // the screen). At the very bottom of the page, the last section on screen
+    // wins, since it may never reach that line.
+    function update() {
+      frame.current = 0;
+      const readingLine = window.innerHeight / 3;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      let current = null;
+      for (const { id } of sections) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (atBottom ? r.top < window.innerHeight && r.bottom > 0 : r.top <= readingLine) current = id;
+      }
+      setActiveId(current);
+    }
+    function schedule() {
+      if (!frame.current) frame.current = requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame.current);
+    };
+  }, [sections]);
 
   return (
     <nav className="sidenav" aria-label="Section navigation">
       <ul>
-        {SECTIONS.map(({ id, label }) => (
+        {sections.map(({ id, label }) => (
           <li key={id}>
             <a
               href={`#${id}`}

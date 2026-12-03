@@ -25,6 +25,7 @@ change is live/ready).
 | The "UX Research Projects" cards (title, description, tags, image, "Read more" link) | `src/data/portfolioCards.js` — a plain array, already commented for non-developers |
 | A project's photo | Drop the image file into `public/images/`, then point `image:` at its filename in `src/data/portfolioCards.js` (no leading slash, e.g. `"images/my-project.jpg"`) |
 | Adding or removing a project card | Add/remove an object in the `portfolioCards` array in `src/data/portfolioCards.js`, same shape as the existing ones |
+| A project's case-study page (the page "Read more" opens, e.g. `/portfolio/TTRWebsite`) | `src/data/projectPages.js` — the summary facts and the sections (heading + paragraphs). The title, description, tags and picture at the top come from the card in `portfolioCards.js`. A brand-new project page also needs its own folder with an `index.html` (copy `TTRWebsite/index.html`) and an entry in `vite.config.js` |
 | Their resume PDF | Replace `public/resume.pdf` with the new file, keeping the exact filename `resume.pdf` — no code changes needed |
 | Contact links (LinkedIn, etc.) | `src/components/Contact.jsx` — the `LINKEDIN_URL` constant near the top (shown as a button under the intro text in the Contact section) |
 | Where contact form submissions go | `src/components/Contact.jsx` — the `FORMSPREE_ENDPOINT` constant |

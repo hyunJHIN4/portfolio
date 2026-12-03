@@ -11,7 +11,9 @@ const LINKS = [
   { label: "Contact", href: "#contact" },
 ];
 
-export default function NavBar() {
+// "home" is the address of the main page. On the main page it's empty so
+// links just jump within the page; on a project page the links lead back home.
+export default function NavBar({ home = "" }) {
   // Once the visitor scrolls down, the header gets smaller and gains a
   // background so the page stays readable underneath it.
   const [scrolled, setScrolled] = useState(false);
@@ -49,7 +51,7 @@ export default function NavBar() {
     <header ref={headerRef} className={`navbar${scrolled ? " is-scrolled" : ""}`}>
       <div className="navbar-inner">
         <h1 className="navbar-name">
-          <a href="#top">
+          <a href={`${home}#top`}>
             {/* each word has its own red squiggle, so both line up with their word */}
             <span className="navbar-word">
               Hyunjin
@@ -64,7 +66,7 @@ export default function NavBar() {
         <nav className="navbar-links" aria-label="Primary">
           {LINKS.map(({ label, href }) =>
             href.startsWith("#") ? (
-              <a key={label} href={href}>
+              <a key={label} href={`${home}${href}`}>
                 {label}
               </a>
             ) : (
