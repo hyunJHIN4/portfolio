@@ -30,6 +30,7 @@ change is live/ready).
 | Where contact form submissions go | `src/components/Contact.jsx` — the `FORMSPREE_ENDPOINT` constant |
 | Nav labels and links ("Works", "Resume", "Contact") | `src/components/NavBar.jsx` — the `LINKS` array (`label` is the text, `href` is where it goes) |
 | Section headings (e.g. "UX Research Projects") | `src/components/Highlights.jsx`, `Resume.jsx`, `Contact.jsx` — the text inside each `<SectionHeading>` |
+| Google Analytics ID (turn visitor tracking on/off) | `src/analytics.js` — the `GA_MEASUREMENT_ID` constant ("G-..."; empty turns it off) |
 | The browser tab title | `index.html` — the `<title>` tag |
 | Colors / overall palette | `src/index.css` — the `:root { --color-... }` block at the top. Every component references these tokens, so changing a value here updates it everywhere it's used |
 
