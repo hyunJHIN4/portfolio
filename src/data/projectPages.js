@@ -3,7 +3,9 @@
 // matching card in portfolioCards.js, so they only need changing there.
 //
 // - facts: the small labels in the summary box (Role, Timeline, ...);
-//   use items: ["...", "..."] instead of (or under) value for a bulleted list
+//   use items: ["...", "..."] instead of (or under) value for a bulleted list;
+//   put \n in a value to start a new line, e.g. "Research Assistant\nCo-author";
+//   add link: { text: "...", href: "https://..." } to show a link under the value
 // - cards: (optional) set to true to show each section in its own card
 // - sections: each has a heading, then either
 //     paragraphs: ["...", "..."]                  (simple text), or
@@ -11,7 +13,8 @@
 //       { subheading: "..." }                      small heading inside the section
 //       { text: "..." }                            a paragraph
 //       { list: [ "...", { title: "...", tag: "...", text: "...", details: [{ label, text }] } ] }
-//       { table: { columns: [...], rows: [[...], ...] }, note: "..." }
+//       { table: { columns: [...], rows: [[...], ...] } }
+//         → for a note under a table, add a separate { note: "..." } block after it
 //       { figure: { image: "images/file.png", caption: "..." } }
 //         → leave image as "" to show a "Screenshot coming soon" box;
 //           put the picture in public/images/ and write its name to show it
@@ -333,18 +336,208 @@ export const projectPages = {
     ],
   },
   "DriverVehicles/": {
+    cards: true,
     facts: [
-      { label: "Role", value: "UX Researcher" },
-      { label: "Timeline", value: "TBD" },
-      { label: "Team", value: "TBD" },
-      { label: "Methods", value: "Usability testing, A/B testing" },
+      { label: "Role", value: "Research Assistant\nCo-author" },
+      { label: "Timeline", value: "10 months" },
+      { label: "Team", value: "Team of 5" },
+      {
+        label: "Methods",
+        items: [
+          "VR driving-simulator experiment (n = 15)",
+          "Within-subjects A/B comparison",
+          "Trust & acceptance surveys",
+          "Paired t tests",
+          "Wilcoxon signed-rank tests",
+        ],
+      },
+      {
+        label: "Published",
+        link: {
+          text: "doi.org/10.1016/j.apergo.2023.104047",
+          href: "https://doi.org/10.1016/j.apergo.2023.104047",
+        },
+      },
     ],
     sections: [
-      { heading: "Overview", paragraphs: [PLACEHOLDER] },
-      { heading: "Research question", paragraphs: [PLACEHOLDER] },
-      { heading: "Study design", paragraphs: [PLACEHOLDER, PLACEHOLDER] },
-      { heading: "Key findings", paragraphs: [PLACEHOLDER] },
-      { heading: "Takeaways", paragraphs: [PLACEHOLDER] },
+      {
+        heading: "Background and Problem",
+        menuLabel: "Background",
+        blocks: [
+          { subheading: "The Experience Being Studied" },
+          {
+            text: "In a Level-2 automated vehicle (AV), the car steers, brakes and accelerates by itself, but the human driver is still responsible for watching the road and taking over when something goes wrong. The system is supposed to warn the driver with a take-over request when it reaches its limits.",
+          },
+          { subheading: "Why It Matters" },
+          {
+            text: "People are poor monitors of automated systems, and the warning doesn’t always come. In a silent failure, the car drifts toward an obstacle with no alert at all, and the driver has to notice the danger on their own, in seconds.",
+          },
+          {
+            list: [
+              {
+                title: "Invisible intent",
+                text: "Drivers can see what the car is doing now, but not what it is about to do. Nothing makes the system’s plan visible, which breaks one of the most basic usability principles: visibility of system status.",
+              },
+              {
+                title: "A gap in the research",
+                text: "Earlier studies of planned-trajectory displays mostly measured whether they increased drivers’ trust, not whether they helped drivers actually avoid a crash. The one study that did measure take-over performance changed the display’s design and its timing at the same time, used a HUD that wasn’t aligned with the road, and gave each driver only one failure.",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Design Concept and Research Question",
+        menuLabel: "Research Question",
+        blocks: [
+          { subheading: "The Concept" },
+          {
+            text: "Show the car’s planned path directly on the road ahead: a purple augmented-reality line in the windshield, about 20 m (roughly 3 seconds) long. If the line runs into an obstacle, the car will hit it in about 3 seconds, so the driver can see a crash coming before the car starts to swerve.",
+          },
+          {
+            text: "We chose a solid line because it is a widely understood way to show a path, and purple because it rarely appears in the city scene, so the line stands out against the road.",
+          },
+          { subheading: "Core Research Question" },
+          {
+            quote:
+              "When a Level-2 automated vehicle fails silently, does showing its planned trajectory as an AR line in the windshield help drivers take over in time?",
+          },
+          {
+            text: "Hypothesis: with the line visible, drivers would foresee the collision, crash less often and react faster than without it.",
+          },
+        ],
+      },
+      {
+        heading: "Study Design",
+        menuLabel: "Study Design",
+        blocks: [
+          { subheading: "Participants" },
+          {
+            text: "15 undergraduate drivers (7 men, 8 women, ages 18–30, mean 4.3 years of driving experience). Their own cars ranged from no automation to Level-2 driver assistance.",
+          },
+          { subheading: "Simulator Setup" },
+          {
+            text: "A fixed-base driving simulator with a steering wheel and pedals, and an HTC Vive Pro Eye VR headset showing a city built in Unity. Drivers engaged automated driving with a button on the wheel and could take control at any moment by steering, braking or accelerating.",
+          },
+          { subheading: "Procedure" },
+          {
+            list: [
+              {
+                title: "Familiarization",
+                text: "2 minutes of manual driving, a short automated-driving practice run, then a 5-minute video explaining the AV, the trajectory line, and what it means when the line hits an obstacle.",
+              },
+              {
+                title: "Eight silent-failure drives",
+                text: "Each driver completed 4 drives with the trajectory line and 4 without it. The order of the two conditions was counterbalanced across drivers.",
+              },
+              {
+                title: "Surveys",
+                text: "After each condition, drivers rated their trust in and acceptance of AVs. After the drive with the line, they also rated the line itself.",
+              },
+            ],
+          },
+          { subheading: "Keeping Failures Unpredictable" },
+          {
+            text: "To stop drivers from guessing when or how the car would fail, drives lasted either 2 or 5 minutes, and the car failed in different ways. The hardest pattern, where the car stays centered in its lane but fails to turn, always came last in each condition.",
+          },
+          {
+            table: {
+              columns: ["Drive", "Failure pattern"],
+              rows: [
+                ["1–3", "On a straight road, the car suddenly veers about 45° to the left or right (direction chosen at random)."],
+                ["4", "At a T-intersection, the car goes straight instead of turning."],
+              ],
+            },
+          },
+          {
+            note: "Driving speed was kept low (about 7 m/s) to reduce VR motion sickness and to give drivers a realistic chance to react, based on a pilot study.",
+          },
+          { subheading: "What We Measured" },
+          {
+            list: [
+              { title: "Crash rate", text: "How often the driver failed to take over before the collision." },
+              { title: "Reaction time", text: "Time from the start of the failure to the driver’s first steering or pedal input." },
+              { title: "False alarms", text: "Taking over while the car was still driving correctly." },
+              { title: "Perception", text: "Trust and acceptance of AVs (Choi & Ji, 2015) and usefulness and satisfaction of the line (Van Der Laan et al., 1997), on 7-point scales." },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Key Findings",
+        menuLabel: "Findings",
+        blocks: [
+          {
+            table: {
+              columns: ["", "Without the line", "With the line"],
+              rows: [
+                ["Crash rate", "13%", "3% (significant, p = .028)"],
+                ["Mean reaction time", "2604 ms", "1179 ms (significant, p = .003)"],
+                ["False-alarm rate", "17%", "7% (not significant)"],
+              ],
+            },
+          },
+          {
+            list: [
+              {
+                title: "Fewer crashes",
+                text: "Showing the planned path cut the crash rate from 13% to 3%, a 10-percentage-point drop.",
+              },
+              {
+                title: "Faster take-overs",
+                text: "When drivers avoided the crash, they reacted much sooner with the line than without it.",
+              },
+              {
+                title: "Drivers liked it",
+                text: "Drivers rated the line 6 or higher out of 7 for being useful, pleasant, effective, assisting and desirable (useful: 6.9/7).",
+              },
+              {
+                title: "But it didn’t keep them alert",
+                text: "The one weak score was “raising alertness vs. sleep-inducing” (4.2/7). The line helped drivers understand the car, but it did not keep them engaged.",
+              },
+              {
+                title: "A small shift in trust",
+                text: "Of 24 trust and acceptance questions, only one changed significantly. After driving with the line, drivers agreed more that the AV “will provide adequate, effective, and responsive help.”",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        heading: "Takeaways and Next Steps",
+        menuLabel: "Takeaways",
+        blocks: [
+          { subheading: "Design Implications" },
+          {
+            list: [
+              {
+                title: "Make the system’s intent visible",
+                text: "Showing what the car plans to do, aligned with the real road, lets drivers spot a failure before it happens instead of reacting after the car has already swerved.",
+              },
+              {
+                title: "A sellable safety feature",
+                text: "Drivers both performed better and liked the feature, which makes a planned-trajectory display a strong candidate for automakers already moving to AR head-up displays.",
+              },
+              {
+                title: "Design for long, boring drives",
+                text: "A constant line can fade into the background. Future designs should explore ways to keep it noticeable over hours of monitoring, not just minutes.",
+              },
+            ],
+          },
+          { subheading: "Limitations & Future Research" },
+          {
+            list: [
+              "Short drives (2–5 minutes) at low speed may have kept drivers more alert than real-world driving would.",
+              "Study whether the line still helps when the car does give a take-over warning.",
+              "Use eye tracking to see exactly when drivers notice the line hitting an obstacle.",
+              "Compare other line designs (color, shape, chevrons) to find the most effective one.",
+            ],
+          },
+          {
+            note: "Jung, K. H., Labriola, J. T., & Baek, H. (2023). Projecting the planned trajectory of a Level-2 automated vehicle in the windshield: Effects on human drivers’ take-over response to silent failures. Applied Ergonomics, 111, 104047. doi.org/10.1016/j.apergo.2023.104047",
+          },
+        ],
+      },
     ],
   },
 };

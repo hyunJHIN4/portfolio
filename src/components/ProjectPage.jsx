@@ -243,11 +243,16 @@ export default function ProjectPage({ card, page }) {
             <img className="project-hero-image" src={`${HOME}${card.image}`} alt="" />
           )}
           <dl className="project-facts">
-            {page.facts.map(({ label, value, items }) => (
-              <div key={label}>
+            {page.facts.map(({ label, value, items, link }) => (
+              <div key={label} className={link ? "project-fact--wide" : undefined}>
                 <dt>{label}</dt>
                 <dd>
                   {value}
+                  {link && (
+                    <a className="project-facts-link" href={link.href} target="_blank" rel="noopener noreferrer">
+                      {link.text}
+                    </a>
+                  )}
                   {items && (
                     <ul className="project-facts-list">
                       {items.map((item, i) => (

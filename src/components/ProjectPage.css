@@ -108,6 +108,37 @@
   margin: 6px 0 0;
   font-size: 1rem;
   color: var(--color-ink);
+  /* "\n" in a fact's value starts a new line */
+  white-space: pre-line;
+}
+
+/* a fact with a link gets two columns on wider screens so the link fits on one line */
+@media (min-width: 640px) {
+  .project-fact--wide {
+    grid-column: span 2;
+  }
+
+  .project-facts-link {
+    white-space: nowrap;
+  }
+}
+
+.project-facts-link {
+  display: block;
+  color: var(--color-lilac);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.project-facts-link:hover {
+  color: var(--color-ink);
+}
+
+.project-facts-link:focus-visible {
+  outline: 2px solid var(--color-lilac);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 /* Story sections below the title card */
